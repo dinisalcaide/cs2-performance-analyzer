@@ -2,7 +2,7 @@ import csv
 import os
 
 
-def ask_for_number(question, minimum=0,maximum=None):
+def ask_for_number(question, minimum=0, maximum=None):
     while True:
         try:
             number = int(input(question))
@@ -104,19 +104,30 @@ def main():
     print("CS2 Performance Analyzer")
     print("-------------------------")
 
-    kills = ask_for_number("How many kills did you get in the match? ",maximum=rounds_played * 5)
-    deaths = ask_for_number("How many deaths did you have in the match? ",maximum=rounds_played )
-
-    if deaths == 0:
-        kd_ratio = kills
-    else:
-        kd_ratio = kills / deaths
+def main():
+    print("CS2 Performance Analyzer")
+    print("-------------------------")
 
     rounds_played = ask_for_number(
         "How many rounds did you play in the match? ",
         minimum=13,
         maximum=60
     )
+
+    kills = ask_for_number(
+        "How many kills did you get in the match? ",
+        maximum=rounds_played * 5
+    )
+
+    deaths = ask_for_number(
+        "How many deaths did you have? ",
+        maximum=rounds_played
+    )
+
+    if deaths == 0:
+        kd_ratio = kills
+    else:
+        kd_ratio = kills / deaths
 
     damage_dealt = ask_for_damage(rounds_played)
 
@@ -154,6 +165,8 @@ def main():
 
     print(f"Average K/D: {average_kd:.2f}")
     print(f"Average ADR: {average_adr:.2f}")
+    average_kills = calculate_average(all_matches, "kills")
+    print(f"Average Kills: {average_kills:.2f}")
 
 
 if __name__ == "__main__":
