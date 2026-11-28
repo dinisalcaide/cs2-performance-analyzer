@@ -1,10 +1,9 @@
-
 import os
 
 import pandas as pd
 import streamlit as st
 
-from model import train_model, predict_match
+from model import train_model, predict_match, predict_win_probability
 
 
 # Page configuration
@@ -179,6 +178,16 @@ else:
 
     st.metric("Predicted result", prediction)
 
+    probability = predict_win_probability(
+        model,
+        scaler,
+        kills_input,
+        deaths_input,
+        adr_input
+    )
+
+    st.metric("Win probability", f"{probability * 100:.0f}%")
+
 
 # Footer
 st.divider()
@@ -186,3 +195,5 @@ st.divider()
 st.caption(
     "CS2 Performance Analyzer | Built with Python and Streamlit"
 )
+
+

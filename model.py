@@ -36,3 +36,14 @@ if __name__ == "__main__":
 
     print(predict_match(model, scaler, 30, 12, 90))
     print(predict_match(model, scaler, 8, 20, 50))
+
+def predict_win_probability(model, scaler, kills, deaths, adr):
+    new_match = pd.DataFrame(
+        [[kills, deaths, adr]],
+        columns=["kills", "deaths", "adr"]
+    )
+    scaled = scaler.transform(new_match)
+
+    win_index = list(model.classes_).index(1)
+
+    return model.predict_proba(scaled)[0][win_index]
