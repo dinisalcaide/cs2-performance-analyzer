@@ -2,13 +2,15 @@ import csv
 import os
 
 
-def ask_for_number(question):
+def ask_for_number(question, minimum=0,maximum=None):
     while True:
         try:
             number = int(input(question))
 
-            if number < 0:
-                print("Invalid input. The number cannot be negative.")
+            if number < minimum:
+                print(f"Invalid input. The number must be at least {minimum}.")
+            elif maximum is not None and number > maximum:
+                print(f"Invalid input. The number must be at most {maximum}.")
             else:
                 return number
 
@@ -81,25 +83,43 @@ def calculate_average(matches, column):
     return total / len(matches)
 
 
+def ask_for_damage(rounds, min_adr=10, max_adr=200):
+    while True:
+        damage = ask_for_number(
+            "How much damage did you deal in the match? "
+        )
+
+        adr = calculate_adr(damage, rounds)
+
+        if min_adr <= adr <= max_adr:
+            return damage
+
+        print(
+            f"That gives an ADR of {adr:.0f}, "
+            "which looks unrealistic. Check your numbers."
+        )
+
+
 def main():
     print("CS2 Performance Analyzer")
     print("-------------------------")
 
-    kills = ask_for_number("How many kills did you get in the match? ")
-    deaths = ask_for_number("How many deaths did you have in the match? ")
+    kills = ask_for_number("How many kills did you get in the match? ",maximum=rounds_played * 5)
+    deaths = ask_for_number("How many deaths did you have in the match? ",maximum=rounds_played )
 
     if deaths == 0:
         kd_ratio = kills
     else:
         kd_ratio = kills / deaths
 
-    rounds_played = ask_for_number("How many rounds did you play in the match? ")
+    rounds_played = ask_for_number(
+        "How many rounds did you play in the match? ",
+        minimum=13,
+        maximum=60
+    )
 
-    while rounds_played == 0:
-        print("You didn't play any rounds, so ADR cannot be calculated.")
-        rounds_played = ask_for_number("How many rounds did you play in the match? ")
+    damage_dealt = ask_for_damage(rounds_played)
 
-    damage_dealt = ask_for_number("How much damage did you deal in the match? ")
     adr = calculate_adr(damage_dealt, rounds_played)
 
     result = ask_for_result()
