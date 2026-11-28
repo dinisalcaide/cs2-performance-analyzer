@@ -24,7 +24,9 @@ def calculate_adr(damage, rounds):
 
 def ask_for_result():
     while True:
-        answer = input("Did you win or lose? (win/loss or w/l): ").lower()
+        answer = input(
+            "Did you win or lose? (win/loss or w/l): "
+        ).lower()
 
         if answer in ("win", "w"):
             return "win"
@@ -66,7 +68,10 @@ def calculate_win_rate(matches):
     if not matches:
         return 0.0
 
-    wins = sum(1 for match in matches if match["result"] == "win")
+    wins = sum(
+        1 for match in matches
+        if match["result"] == "win"
+    )
 
     return (wins / len(matches)) * 100
 
@@ -99,10 +104,6 @@ def ask_for_damage(rounds, min_adr=10, max_adr=200):
             "which looks unrealistic. Check your numbers."
         )
 
-
-def main():
-    print("CS2 Performance Analyzer")
-    print("-------------------------")
 
 def main():
     print("CS2 Performance Analyzer")
@@ -152,9 +153,11 @@ def main():
     print(f"Result: {match_stats['result'].capitalize()}")
 
     save_match(match_stats)
+
     print("\nMatch saved to matches.csv!")
 
     all_matches = load_matches()
+
     print(f"You have {len(all_matches)} matches saved.")
 
     win_rate = calculate_win_rate(all_matches)
@@ -162,10 +165,10 @@ def main():
 
     average_kd = calculate_average(all_matches, "kd_ratio")
     average_adr = calculate_average(all_matches, "adr")
+    average_kills = calculate_average(all_matches, "kills")
 
     print(f"Average K/D: {average_kd:.2f}")
     print(f"Average ADR: {average_adr:.2f}")
-    average_kills = calculate_average(all_matches, "kills")
     print(f"Average Kills: {average_kills:.2f}")
 
 
