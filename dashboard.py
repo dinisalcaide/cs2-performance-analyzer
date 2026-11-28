@@ -1,6 +1,10 @@
+
 import os
+
 import pandas as pd
 import streamlit as st
+
+from model import train_model, predict_match
 
 
 # Page configuration
@@ -129,6 +133,51 @@ with tab4:
 st.subheader("📋 Match History")
 
 st.dataframe(df, width="stretch")
+
+
+# Match Prediction
+st.subheader("🤖 Predict a match")
+
+st.warning(
+    "Trained on very few matches. "
+    "Treat this as a demo, not a real prediction."
+)
+
+all_matches = pd.read_csv("matches.csv")
+
+if all_matches["result"].nunique() < 2:
+    st.info("Record at least one win and one loss to train the model.")
+
+else:
+    model, scaler = train_model(all_matches)
+
+    kills_input = st.number_input(
+        "Kills",
+        min_value=0,
+        value=20
+    )
+
+    deaths_input = st.number_input(
+        "Deaths",
+        min_value=0,
+        value=15
+    )
+
+    adr_input = st.number_input(
+        "ADR",
+        min_value=0.0,
+        value=75.0
+    )
+
+    prediction = predict_match(
+        model,
+        scaler,
+        kills_input,
+        deaths_input,
+        adr_input
+    )
+
+    st.metric("Predicted result", prediction)
 
 
 # Footer
