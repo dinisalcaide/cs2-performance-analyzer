@@ -1,3 +1,4 @@
+
 import os
 import pandas as pd
 import streamlit as st
@@ -24,6 +25,20 @@ if df.empty:
     st.warning("Your matches.csv file is empty.")
     st.stop()
 
+# Assign real match numbers before filtering
+df.index = range(1, len(df) + 1)
+df.index.name = "Match"
+
+# Filter matches
+choice = st.selectbox("Show matches", ["all", "win", "loss"])
+
+if choice != "all":
+    df = df[df["result"] == choice]
+
+if df.empty:
+    st.warning("No matches with this result yet.")
+    st.stop()
+
 # Calculate statistics
 matches_played = len(df)
 average_adr = df["adr"].mean()
@@ -35,10 +50,6 @@ total_kills = df["kills"].sum()
 total_deaths = df["deaths"].sum()
 total_wins = (df["result"] == "win").sum()
 total_losses = (df["result"] == "loss").sum()
-
-# Match numbers (changes df from this point on)
-df.index = range(1, len(df) + 1)
-df.index.name = "Match"
 
 # Main metrics
 st.subheader("📊 Overview")
