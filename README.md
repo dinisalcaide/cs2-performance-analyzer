@@ -20,6 +20,7 @@ A command-line Python app to record Counter-Strike 2 match statistics and analyz
 2. Install dependencies: `pip install -r requirements.txt`
 3. Run `python main.py` to record a match
 4. Run `python charts.py` to see your charts
+5. Run `streamlit run dashboard.py` to open the dashboard
 
 ## Planned
 
